@@ -35,20 +35,20 @@
 <header>
   <div class="wrap">
     <h1>BolPaisa Privacy Policy</h1>
-    <p>Mehrzad Technologies • Last updated: 23 December 2026</p>
+    <p>Mehrzad Technologies • Last updated: 31 December 2026</p>
   </div>
 </header>
 <main class="wrap">
 
   <div class="card short">
     <h2>In short</h2>
-    <p>BolPaisa works fully offline. It has <strong>no server, no account and no internet permission</strong>.
-      Your records stay on your phone and leave it only when you choose to send or back them up.</p>
-    <p>The <strong>Google Play version</strong> also uses Google Play Billing to sell packages. For that, Google's billing
-      library adds internet access, used only to talk to Google Play about purchases. BolPaisa never sends your
-      payment records, khata or kharcha anywhere.</p>
-    <p class="ur">بول پیسہ مکمل آف لائن چلتی ہے۔ اس کا کوئی سرور یا اکاؤنٹ نہیں اور یہ انٹرنیٹ استعمال نہیں کرتی۔
-      آپ کا ریکارڈ آپ کے فون پر رہتا ہے اور صرف تب باہر جاتا ہے جب آپ خود بھیجیں یا بیک اپ کریں۔</p>
+    <p><strong>Your payment records, Udhaar Khata and Kharcha stay on your phone. We cannot read your payments.</strong>
+      BolPaisa uses the internet to fetch notices, prices and the list of real and fake senders, and to send only what you
+      choose: an encrypted payment to your own shop phone (Dukan Mode), a sender report, your Device ID to find your package, or your shop record. There is no account to create.</p>
+    <p>The <strong>Google Play version</strong> also uses Google Play Billing to sell packages. That talks only to Google
+      Play about purchases, never about your payment records, khata or kharcha.</p>
+    <p class="ur">آپ کی ادائیگیوں کا ریکارڈ، ادھار کھاتہ اور خرچہ آپ کے فون پر رہتے ہیں۔ ہم آپ کی ادائیگیاں نہیں پڑھ سکتے۔ بول پیسہ انٹرنیٹ سے
+      نوٹس، قیمتیں اور اصلی / جعلی بھیجنے والوں کی لسٹ لیتی ہے، اور صرف وہی بھیجتی ہے جس کی آپ خود اجازت دیں۔</p>
   </div>
 
   <div class="card">
@@ -60,6 +60,50 @@
       <li><strong>Your official payment QR code</strong>, only when you choose to add it.</li>
       <li><strong>One contact's name and number</strong>, only when you tap the contacts button while adding an
         Udhaar Khata customer and pick that contact yourself. BolPaisa does not read your contact list.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Dukan Mode (optional, off by default)</h2>
+    <p>Dukan Mode speaks a payment received on the owner's phone on a second phone at the shop. It starts only after you agree and scan a QR code with the shop phone. Until you turn it on, nothing about your payments leaves your phone.</p>
+    <ul>
+      <li><strong>What is sent:</strong> amount, currency, wallet or bank, payer name (you can turn the name off) and time. It is encrypted on the owner's phone and can be opened only on the paired shop phone. Our server, Cloudflare and Google cannot read it.</li>
+      <li><strong>What our server keeps:</strong> a random ID for each phone, its notification address (from Google Firebase), which two phones are paired, when each was last online, whether payment reading works on the owner's phone, and the encrypted messages for 24 hours at most. It keeps no payment history.</li>
+      <li><strong>Who helps us:</strong> Cloudflare hosts the server, and Google Firebase Cloud Messaging wakes the shop phone. As with any internet service, they can see the internet (IP) address a phone connects from.</li>
+      <li><strong>On the shop phone:</strong> received payments are kept in the app for 7 days. They are not part of any backup.</li>
+      <li><strong>Stopping:</strong> turn Dukan Mode off or tap Remove at any time. Remove deletes the keys on that phone and its entry on the server. Phones not used for 90 days are deleted from the server automatically.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Notices, prices and sender list (automatic)</h2>
+    <ul>
+      <li>At most once in 6 hours BolPaisa fetches notices, offers, prices, the number of free voices and a list of real and fake senders from our server. The request contains no ID, name, language or app version.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Sender reports (your choice)</h2>
+    <ul>
+      <li>When you answer "Haan, hamesha" to "Asli qarar dein", BolPaisa sends that sender's name or number (it can be a mobile number), or the bank app's package name, with a random ID made for this purpose. We use it to check senders for every shop. The amount, the customer's name, the transaction ID and the message are never sent.</li>
+      <li>Reports that are not refreshed for 365 days are deleted. A sender we have already decided on (real or fake) stays in the list.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Your package (when you ask for it)</h2>
+    <ul>
+      <li>When you tap Copy, "Package check karein" or the WhatsApp button on the Packages screen, or send your shop record, BolPaisa sends your Device ID to our server to find the package we put on it. After that it asks again by itself: about every 15 minutes for 2 days or until the package is found, every 20 seconds while the Packages screen is open in that time, and otherwise about every 6 hours and each time you open the Packages screen. Before that, the Device ID is not sent.</li>
+      <li>We note when a package was first fetched. "Mera naam aur number server se hatayein" in Settings stops these checks. The package already on your phone keeps working.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Shop record (your choice, off by default)</h2>
+    <ul>
+      <li>Only if you tick the box on the shop details screen and tap Save, BolPaisa sends our server: shop name, owner name and city (if you wrote them), shop category, mobile number, Device ID, package type, length and end date, app version, and whether the app came from Google Play. We use this to put your package on your phone and to remind you on WhatsApp about your package.</li>
+      <li>It is sent again when your package changes, and at most once in 30 days to keep the record. Your account numbers, payments, khata and kharcha are never sent.</li>
+      <li>To delete it, untick the box or use the delete button in Settings, or ask us on WhatsApp or by email. A record that is not refreshed for 365 days is deleted automatically. A backup file we made earlier can still contain a deleted record.</li>
     </ul>
   </div>
 
@@ -95,15 +139,14 @@
   <div class="card">
     <h2>What BolPaisa shares</h2>
     <ul>
-      <li><strong>Nothing automatically.</strong> BolPaisa has no server and never uploads your records.</li>
+      <li><strong>No payment, khata or kharcha record is sent to us.</strong> What goes over the internet is listed above. Our server runs on Cloudflare. As with any internet service, it sees the internet (IP) address a phone connects from. We use it to limit abuse and do not save it in our database.</li>
       <li><strong>Google Play version:</strong> when you buy a package, the payment is handled by Google Play under
         <a href="https://policies.google.com/privacy">Google's privacy policy</a>. BolPaisa receives only the purchase
         confirmation (which package, and a purchase token), never your card or account details.</li>
       <li>When <strong>you</strong> tap Share, WhatsApp, Send Receipt, PDF statement, reminder or crash report, the app
         opens your chosen app with that receipt, report or message, which you can review before sending. Receipts
         and khata reminders go to the customer number you entered.</li>
-      <li>The <strong>Device ID</strong> shown on the Packages screen is sent by you on WhatsApp when buying a package,
-        so an activation key can be made for your phone (version installed directly, or if you choose an activation key).</li>
+      <li>The <strong>Device ID</strong> shown on the Packages screen also goes with your WhatsApp message when you ask us for a package (version installed directly, not from Google Play). When we put a package on your phone, we keep the name, number, Device ID, package, amount and dates, until we delete them. You can ask us to delete them.</li>
     </ul>
   </div>
 
@@ -120,12 +163,13 @@
       <tr><th>Permission</th><th>Why</th></tr>
       <tr><td>Notification access</td><td>To detect payment notifications and announce them.</td></tr>
       <tr><td>Notifications</td><td>To show the 10 pm summary and warn you when a permission is off or a fake payment message arrives.</td></tr>
-      <tr><td>Foreground service</td><td>To keep listening for payments while the screen is off, like a physical soundbox.</td></tr>
+      <tr><td>Foreground service</td><td>To speak payments with the screen off on the Dukan Mode shop phone, and for the status notification on Tecno and Infinix phones.</td></tr>
       <tr><td>Ignore battery optimisation</td><td>So the phone does not stop payment announcements in the background.</td></tr>
       <tr><td>Start at boot</td><td>To start listening again after the phone restarts.</td></tr>
       <tr><td>Storage (Android 9 and older)</td><td>To save PDF records and backups in Downloads.</td></tr>
-      <tr><td>Camera</td><td>Only when you choose to scan your official payment QR.</td></tr>
-      <tr><td>Billing and internet (Google Play version only)</td><td>To buy packages through Google Play.</td></tr>
+      <tr><td>Camera</td><td>Only when you scan your payment QR or the Dukan Mode pairing QR.</td></tr>
+      <tr><td>Internet and network state</td><td>For notices, prices and the sender list, for Dukan Mode, package check, reports and shop record if you choose them, and for Google Play purchases.</td></tr>
+      <tr><td>Billing (Google Play version only)</td><td>To buy packages through Google Play.</td></tr>
     </table>
   </div>
 
